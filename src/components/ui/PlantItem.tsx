@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import '../../styles/PlantItem.css'
+import type { Plant } from '../../types'
 
-function PlantItem({ cover, name, price, id, onAddToCart }) {
+interface plantProps {
+	plant: Plant
+	onAddToCart: (plant: Plant) => void
+}
+
+function PlantItem({ plant, onAddToCart }: plantProps) {
 	const [showAnimation, setShowAnimation] = useState(false)
+	const { name, id, cover, price } = plant
 
-	const handleAddToCart = (e) => {
+	const handleAddToCart = (e: MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
-		onAddToCart()
+		onAddToCart(plant)
 		setShowAnimation(true)
 		
 		setTimeout(() => {
