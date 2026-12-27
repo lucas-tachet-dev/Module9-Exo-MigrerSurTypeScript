@@ -1,7 +1,13 @@
 import Sun from '../../assets/sun.svg'
 import Water from '../../assets/water.svg'
+import type { Plant } from '../../types'
 
-function CareScale({ scaleValue, careType }) {
+interface CareProps {
+	scaleValue: Plant['light'] | Plant['water']
+	careType: 'light' | 'water'
+}
+
+function CareScale({ scaleValue, careType }: CareProps) {
 	const range = [1, 2, 3]
 	const scaleType =
 		careType === 'light' ? (
