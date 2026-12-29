@@ -1,5 +1,16 @@
+export interface PaymentData {
+  amount : number
+}
+
+export interface PaymentMethod {
+  cardNumber: string;
+  expiryDate: string;
+  cvv: string
+}
+
+
 export class PaymentService {
-  static async processPayment(paymentData) {
+  static async processPayment(paymentData: PaymentData) {
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Simulation d'un paiement réussi ou refusé
@@ -23,7 +34,7 @@ export class PaymentService {
     }
   }
 
-  static async validatePaymentMethod(paymentMethod) {
+  static async validatePaymentMethod(paymentMethod: PaymentMethod) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const isValid =
