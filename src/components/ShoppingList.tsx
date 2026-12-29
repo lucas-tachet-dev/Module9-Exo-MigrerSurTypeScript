@@ -3,18 +3,19 @@ import { plantList } from '../datas/plantList'
 import PlantItem from './ui/PlantItem'
 import Categories from './Categories'
 import '../styles/ShoppingList.css'
+import type { Plant } from '../types'
 
-function ShoppingList({ cart, addToCart }) {
+interface ShoppingListProps {
+	addToCart: (plant: Plant) => void
+}
+
+function ShoppingList({ addToCart }: ShoppingListProps) {
 	const [activeCategory, setActiveCategory] = useState('')
-	const categories = plantList.reduce(
+	const categories = plantList.reduce<string[]>(
 		(acc, plant) =>
 			acc.includes(plant.category) ? acc : acc.concat(plant.category),
 		[]
 	)
-
-	const handleAddToCart = (name, price) => {
-		addToCart({ name, price })
-	}
 
 	return (
 		<div className='lmj-shopping-list'>
@@ -25,17 +26,12 @@ function ShoppingList({ cart, addToCart }) {
 			/>
 
 			<ul className='lmj-plant-list'>
-				{plantList.map(({ id, cover, name, water, light, price, category }) =>
-					!activeCategory || activeCategory === category ? (
-						<li key={id}>
+				{plantList.map((plant) =>
+					!activeCategory || activeCategory === plant.category ? (
+						<li key={plant.id}>
 							<PlantItem
-								id={id}
-								cover={cover}
-								name={name}
-								water={water}
-								light={light}
-								price={price}
-								onAddToCart={() => handleAddToCart(name, price)}
+								plant={plant}
+								onAddToCart={() => addToCart(plant)}
 							/>
 						</li>
 					) : null
