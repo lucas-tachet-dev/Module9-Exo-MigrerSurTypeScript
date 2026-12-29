@@ -9,7 +9,7 @@ export const usePaymentForm = () => {
   });
   const [errors, setErrors] = useState({});
 
-  const updateField = (name, value) => {
+  const updateField = (name: string, value: number) => {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
