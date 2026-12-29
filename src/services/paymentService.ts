@@ -8,9 +8,17 @@ export interface PaymentMethod {
   cvv: string
 }
 
+export interface PaymentResult {
+  success: boolean;
+  transactionId: string;
+  amount: number;
+  currency: string;
+  status: string;
+  timestamp: string;
+}
 
 export class PaymentService {
-  static async processPayment(paymentData: PaymentData) {
+  static async processPayment(paymentData: PaymentData): Promise<PaymentResult>{
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Simulation d'un paiement réussi ou refusé
@@ -21,7 +29,7 @@ export class PaymentService {
         success: true,
         transactionId: `txn_${Date.now()}_${Math.random()
           .toString(36)
-          .substr(2, 9)}`,
+          .slice(2, 9)}`,
         amount: paymentData.amount,
         currency: "EUR",
         status: "succeeded",

@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { PaymentService } from "../services/paymentService";
+import { PaymentService } from "../services/paymentService.ts";
+import type { PaymentData, PaymentResult } from "../services/paymentService.ts";
 
 export const usePayment = () => {
   const [isProcessing, setIsProcessing] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const [transactionResult, setTransactionResult] = useState(null);
+  const [transactionResult, setTransactionResult] = useState<PaymentResult | null>(null);
 
-  const processPayment = async (paymentData) => {
+  const processPayment = async (paymentData: PaymentData): Promise<PaymentResult> => {
     setIsProcessing(true);
     setError(null);
     setSuccess(false);
@@ -18,9 +19,9 @@ export const usePayment = () => {
       setSuccess(true);
       setTransactionResult(result);
       return result;
-    } catch (err) {
-      setError(err.message);
-      throw err;
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "erreur inconnue");
+      throw error;
     } finally {
       setIsProcessing(false);
     }
